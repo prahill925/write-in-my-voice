@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Write in my voice</title>
+<style>
+  body { font: 14px/1.5 "Google Sans", Roboto, Arial, sans-serif; color: #1f1f1f; background: #f6f8fc; margin: 0; }
+  main { max-width: 680px; margin: 32px auto; background: #fff; border: 1px solid #dadce0; border-radius: 12px; padding: 24px 32px 28px; }
+  header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px; }
+  h1 { font-size: 15px; margin: 0; font-weight: 500; color: #5f6368; }
+  h2 { font-size: 22px; margin: 0 0 6px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+  h3 { font-size: 14px; margin: 18px 0 6px; font-weight: 500; }
+  p { margin: 6px 0; }
+  .step { font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: #0b57d0; margin-bottom: 4px; }
+  .lede { font-size: 15px; color: #444746; margin: 0 0 16px; }
+  .fine { color: #5f6368; font-size: 12px; margin: 10px 0 0; }
+  .muted { color: #5f6368; font-size: 13px; }
+  .err { color: #b3261e; }
+  .badge { font-size: 11px; font-weight: 500; border-radius: 10px; padding: 2px 8px; background: #e6f4ea; color: #137333; }
+  .badge.quiet { background: #f1f3f4; color: #5f6368; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  .chips span { font-size: 12px; background: #e8f0fe; color: #174ea6; border-radius: 12px; padding: 3px 10px; }
+  button { font: inherit; border: 1px solid #c4c7c5; background: #fff; color: #1f1f1f; border-radius: 18px;
+           padding: 7px 18px; cursor: pointer; margin: 14px 8px 0 0; }
+  button:hover { background: #f2f2f2; }
+  button.primary { background: #0b57d0; border-color: #0b57d0; color: #fff; }
+  button.primary:hover { background: #0a4cba; }
+  button.danger { color: #b3261e; border-color: #f2b8b5; }
+  button.small { padding: 5px 12px; margin: 0 0 0 6px; font-size: 13px; }
+  button:disabled { opacity: .5; cursor: default; }
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0 0 18px; }
+  ol.steps li { counter-increment: s; display: flex; align-items: center; gap: 12px; padding: 7px 0; font-size: 15px; }
+  ol.steps li::before { content: counter(s); width: 24px; height: 24px; border-radius: 50%; background: #e8f0fe; color: #0b57d0;
+                        font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex: none; }
+  ol.steps li span { color: #5f6368; font-size: 13px; margin-left: 4px; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 200px; font: 13px/1.45 inherit; font-family: inherit;
+             padding: 8px 10px; border: 1px solid #c4c7c5; border-radius: 8px; }
+  textarea.paste { min-height: 84px; }
+  input[type=text] { font: inherit; padding: 5px 12px; border: 1px solid #c4c7c5; border-radius: 18px; width: 260px; }
+  .upload { border: 1px dashed #c4c7c5; border-radius: 10px; padding: 14px; }
+  .or { color: #5f6368; font-size: 12px; margin: 10px 0 4px; }
+  .groups { border: 1px solid #e3e3e3; border-radius: 8px; max-height: 380px; overflow-y: auto; margin-top: 10px; }
+  details { border-bottom: 1px solid #eee; padding: 6px 10px; }
+  details:last-child { border-bottom: none; }
+  summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+  summary::-webkit-details-marker { display: none; }
+  .count { color: #5f6368; font-size: 12px; margin-left: auto; }
+  .row { display: flex; gap: 8px; align-items: baseline; font-size: 13px; padding: 3px 0 3px 26px; }
+  .row .snip { color: #5f6368; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .flag { font-size: 11px; color: #7a4a00; background: #fef7e0; border-radius: 4px; padding: 0 5px; }
+  .bar { position: sticky; bottom: 0; background: #fff; padding-top: 4px; }
+  .note { background: #f6f8fc; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #444746; }
+  label.cell { display: flex; gap: 8px; align-items: baseline; cursor: pointer; }
+  label.q { display: block; margin: 12px 0 0; font-size: 13px; }
+  textarea.answer { min-height: 0; margin-top: 4px; }
+  .checkhelp ul { margin: 4px 0; padding-left: 18px; }
+  .checkhelp li { margin: 2px 0; }
+  h3 .muted { font-weight: 400; margin-left: 6px; }
+  h3 .muted.left { color: #b06000; }
+  .fakebtn { display: inline-block; font-size: 12px; color: #1f1f1f; border: 1px solid #c4c7c5; border-radius: 16px;
+             padding: 3px 10px; background: #fff; margin-left: 6px; white-space: nowrap; }
+  hr { border: none; border-top: 1px solid #eee; margin: 22px 0 6px; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Write in my voice</h1><span class="muted">Emails that sound like you, right in Gmail.</span></header>
+
+  <section id="signin" hidden>
+    <h2>Set up in 5 minutes</h2>
+    <div class="chips"><span>Works inside Gmail</span><span>Chrome on a computer</span><span>Never sends for you</span></div>
+    <ol class="steps">
+      <li><div><b>Sign in</b> with Google</div></li>
+      <li><div><b>Pick</b> which sent emails to share</div></li>
+      <li><div><b>Add your resume</b> <span>optional, but helpful</span></div></li>
+      <li><div><b>Check</b> what Claude learned</div></li>
+    </ol>
+    <div class="note">Reads only your <b>sent</b> mail, in this browser. Only the emails you pick are shared.</div>
+    <button class="primary" id="signinBtn">Sign in with Google</button>
+    <p class="err" id="signinErr"></p>
+    <p class="fine">Google's permission covers your whole mailbox; it's cancelled right after reading. Shared emails go to
+      <span class="owner"></span>'s server.</p>
+  </section>
+
+  <section id="working" hidden>
+    <h2 id="workingTitle">Working…</h2>
+    <p class="muted" id="workingText"></p>
+    <p class="fine" id="workingNote"></p>
+  </section>
+
+  <section id="review" hidden>
+    <div class="step">Step 2 of 4</div>
+    <h2>Pick emails to share</h2>
+    <p class="lede">Untick anyone you'd rather leave out. Private topics start unticked.</p>
+    <p class="muted" id="readNote"></p>
+    <p><input type="text" id="search" placeholder="rent, lawyer, a name…"><button class="small" id="searchBtn">Untick matches</button>
+      <span class="muted" id="searchNote"></span></p>
+    <div class="groups" id="groups"></div>
+    <div class="bar">
+      <button class="primary" id="uploadBtn">Share</button>
+      <button id="cancelBtn">Cancel</button>
+      <p class="fine">Stored on <span class="owner"></span>'s server, which he can read. Delete anytime in Settings.</p>
+    </div>
+  </section>
+
+  <section id="questions" hidden>
+    <h2>A few quick questions</h2>
+    <p class="lede">Answer what you like.</p>
+    <div id="questionList"></div>
+    <button class="primary" id="answersBtn">Continue</button>
+    <span class="muted" id="answersNote"></span>
+  </section>
+
+  <section id="resumeStep" hidden>
+    <div class="step">Step 3 of 4</div>
+    <h2>Add your resume <span class="badge">Most helpful</span></h2>
+    <p class="lede">So Claude gets your titles, dates and results right.</p>
+    <div class="upload">
+      <input type="file" id="resumeFile" accept="application/pdf,.pdf">
+      <div class="or">or paste it (LinkedIn experience works too)</div>
+      <textarea class="paste" id="resumeText"></textarea>
+    </div>
+    <button class="primary" id="resumeBtn">Continue</button>
+    <button id="resumeSkipBtn">Skip</button>
+    <span class="muted" id="resumeNote"></span>
+    <p class="fine">PDF or text. Contact details are left out.</p>
+  </section>
+
+  <section id="profileStep" hidden>
+    <div class="step">Step 4 of 4</div>
+    <h2>Check what Claude learned</h2>
+    <p class="lede">Fix anything wrong. Claude uses this word for word.</p>
+    <div class="note checkhelp"><b>(Check)</b> marks a guess Claude made. For each one:
+      <ul><li><b>Right?</b> Delete "(Check)".</li><li><b>Wrong?</b> Fix it, or delete the line.</li></ul>
+      Claude won't use a line while it still says (Check).</div>
+    <h3>About you <span class="muted" id="checkCount"></span></h3>
+    <textarea id="profileText"></textarea>
+    <h3>How you write</h3>
+    <textarea id="styleText"></textarea>
+    <button class="primary" id="saveProfileBtn">Save and finish</button>
+    <span class="muted" id="saveNote"></span>
+  </section>
+
+  <section id="done" hidden>
+    <h2>You're all set</h2>
+    <p class="lede">It works inside Gmail, in Chrome on a computer.</p>
+    <ol class="steps">
+      <li><div>Open <b>Gmail in Chrome</b> <span>refresh it if it's open</span></div></li>
+      <li><div>Start a new email or a reply</div></li>
+      <li><div>Click this button above the message first: <span class="fakebtn">Write in my voice</span></div></li>
+      <li><div>Say what you want, press <b>Write</b></div></li>
+    </ol>
+    <p class="fine">Tip: name the person and role, like "Email Jeff, a recruiter at Acme."</p>
+    <button id="toSettingsBtn">Settings</button>
+  </section>
+
+  <section id="settings" hidden>
+    <h2 id="hello">Settings</h2>
+    <p class="muted" id="usage"></p>
+    <h3>About you <span class="muted" id="setCheckCount"></span></h3>
+    <textarea id="setProfile"></textarea>
+    <h3>How you write</h3>
+    <textarea id="setStyle"></textarea>
+    <button class="primary" id="saveSettingsBtn">Save</button> <span class="muted" id="settingsNote"></span>
+    <hr>
+    <h3>Resume</h3>
+    <p class="muted" id="resumeStatus"></p>
+    <div class="upload">
+      <input type="file" id="setResumeFile" accept="application/pdf,.pdf">
+      <div class="or">or paste it</div>
+      <textarea class="paste" id="setResumeText"></textarea>
+    </div>
+    <button id="updateResumeBtn">Update my profile from it</button> <span class="muted" id="resumeUpdateNote"></span>
+    <hr>
+    <h3>Start over</h3>
+    <p class="muted">Draft your profile and style guide again from the emails and resume you shared.</p>
+    <button id="redoProfileBtn">Redo my profile</button> <span class="muted" id="redoNote"></span>
+    <hr>
+    <button id="refreshBtn">Refresh my emails</button>
+    <button id="signoutBtn">Sign out</button>
+    <button class="danger" id="deleteBtn">Delete my data</button>
+  </section>
+  <p class="fine" id="version" style="text-align:right;margin-top:18px"></p>
+</main>
+<script src="demo.js"></script>
+<script src="mailparse.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>

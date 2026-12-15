@@ -1,0 +1,39 @@
+# Fly.io config for the hosted "Write in my voice" server.
+# Set the app name when it's created (fly launch --no-deploy picks one), then:
+#   fly volumes create voice_data --size 1 --region <region>
+#   fly secrets set ANTHROPIC_API_KEY=... ADMIN_TOKEN=...      (typed in a terminal, never pasted in chat)
+#   fly deploy
+#   fly scale count 1      (one machine: jobs live in memory while the panel polls them)
+app = "YOUR-APP"
+primary_region = "ewr"
+
+[build]
+
+[env]
+  PORT = "8080"
+  DB_PATH = "/data/voice.db"
+  OWNER_NAME = "Your name"
+
+[[mounts]]
+  source = "voice_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Always on: auto-stop shut the machine down between the panel's quick polls and lost
+  # jobs in progress (they live in memory). About $2-4 a month running full-time.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[http_service.checks]]
+  grace_period = "10s"
+  interval = "30s"
+  method = "GET"
+  path = "/health"
+  timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

@@ -1,0 +1,16 @@
+# Secrets and per-install settings
+extension/config.json
+extension/oauth.json
+.env
+# Personal data and model weights never belong here
+dataset/
+context/
+evals/
+models/
+*.jsonl
+*.xlsx
+# Build output and caches
+dist/
+__pycache__/
+*.db
+.DS_Store

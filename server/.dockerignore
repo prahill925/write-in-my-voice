@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!app.py
+!store.py
+!lookup.py
+!prompts.py
+!private_words.py
+!stats.py
