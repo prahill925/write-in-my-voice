@@ -8,7 +8,7 @@ I built it for myself, then turned it into a hosted product a handful of friends
 per-person setup, spending caps and a privacy review step. Built with Claude (Opus 5.5) over about two weeks
 in December 2026.
 
-> **Demo:** _[2-minute video link]_ · The setup flow runs without a Google account in demo mode
+> **Demo:** [watch the 2-minute video](https://www.loom.com/share/a9f1280707874848a5673dd5d054798e) · The setup flow runs without a Google account in demo mode
 > (`welcome.html?demo`).
 
 ---
